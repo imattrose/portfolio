@@ -7,7 +7,7 @@ const HomePage: NextPage = () => {
   return (
     <>
       <Head>
-        <title>Matt Rose</title>
+        <title>imattrose</title>
       </Head>
       <Layout>
         <Home />
