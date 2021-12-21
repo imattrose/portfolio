@@ -6,18 +6,18 @@ export function SocialList() {
   const socialList = [
     {
       title: "Github",
-      icon: <Icon name="github" className="h-7" />,
+      icon: <Icon name="github" className="h-6 md:h-7" />,
       href: "https://github.com/imattrose",
     },
     {
-      title: "Unsplash",
-      icon: <Icon name="camera" className="h-7" />,
-      href: "https://unsplash.com/@imattrose",
+      title: "Linkedin",
+      icon: <Icon name="linkedin" className="h-6 md:h-7" />,
+      href: "https://www.linkedin.com/in/imattrose/",
     },
     {
-      title: "Linkedin",
-      icon: <Icon name="linkedin" className="h-7" />,
-      href: "https://www.linkedin.com/in/imattrose/",
+      title: "Unsplash",
+      icon: <Icon name="camera" className="h-6 md:h-7" />,
+      href: "https://unsplash.com/@imattrose",
     },
   ];
 
