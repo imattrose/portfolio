@@ -1,5 +1,5 @@
 {
-  "name": "imattrose.github.io",
+  "name": "portfolio",
   "private": true,
   "scripts": {
     "build": "next build",
