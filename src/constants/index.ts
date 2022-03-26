@@ -1,7 +1,31 @@
 import type { Job } from "@t/job";
 import type { Project } from "@t/project";
+import type { Social } from "@t/social";
 
 export const EMAIL = "mailto:imattrose@pm.me";
+
+export const SOCIAL_LIST: Social[] = [
+  {
+    title: "Github",
+    icon: "Github",
+    href: "https://github.com/imattrose",
+  },
+  {
+    title: "Linkedin",
+    icon: "Linkedin",
+    href: "https://www.linkedin.com/in/imattrose",
+  },
+  {
+    title: "Unsplash",
+    icon: "Camera",
+    href: "https://unsplash.com/@imattrose",
+  },
+  {
+    title: "Codepen",
+    icon: "Codepen",
+    href: "https://codepen.io/imattrose",
+  },
+];
 
 export const SKILLS: string[] = [
   "React (Next.js)",
