@@ -13,7 +13,7 @@ export const SOCIAL_LIST: Social[] = [
   {
     title: "Linkedin",
     icon: "Linkedin",
-    href: "https://www.linkedin.com/in/imattrose",
+    href: "https://linkedin.com/in/imattrose",
   },
   {
     title: "Unsplash",
