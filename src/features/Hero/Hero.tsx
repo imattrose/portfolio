@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { Section } from "@components/Section";
-import { SocialList } from "@components/SocialList";
 import styles from "./Hero.module.css";
-import { experienceDuration } from "src/utils";
+import { Section } from "@/components/Section";
+import { SocialList } from "@/components/SocialList";
+import { experienceDuration } from "@/utils";
 
 export function Hero() {
   return (
