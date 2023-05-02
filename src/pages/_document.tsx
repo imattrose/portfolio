@@ -25,10 +25,10 @@ class MyDocument extends Document {
           />
           <meta
             itemProp="image"
-            content="https://portfolio/images/avatars/matt.jpg"
+            content="https://mattrose.pro/images/avatars/matt.jpg"
           />
           {/* Facebook Meta Tags */}
-          <meta property="og:url" content="https://portfolio" />
+          <meta property="og:url" content="https://mattrose.pro" />
           <meta property="og:type" content="website" />
           <meta property="og:title" content="Matt" />
           <meta
@@ -37,7 +37,7 @@ class MyDocument extends Document {
           />
           <meta
             property="og:image"
-            content="https://portfolio/images/avatars/matt.jpg"
+            content="https://mattrose.pro/images/avatars/matt.jpg"
           />
           {/* Twitter Meta Tags */}
           <meta name="twitter:card" content="summary_large_image" />
@@ -48,7 +48,7 @@ class MyDocument extends Document {
           />
           <meta
             name="twitter:image"
-            content="https://portfolio/images/avatars/matt.jpg"
+            content="https://mattrose.pro/images/avatars/matt.jpg"
           />
         </Head>
         <body>
