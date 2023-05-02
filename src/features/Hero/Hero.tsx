@@ -13,7 +13,7 @@ export function Hero() {
           src="/images/avatars/matt.jpg"
           width="100"
           height="100"
-          alt="Matthew"
+          alt="Matthew Rose"
           layout="responsive"
           objectFit="cover"
         />
