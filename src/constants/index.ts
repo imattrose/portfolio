@@ -19,12 +19,12 @@ export const SOCIAL_LIST: Social[] = [
   {
     title: "Unsplash",
     icon: "Unsplash",
-    href: "https://unsplash.com/@imattrose",
+    href: "https://unsplash.com/@mattrose",
   },
   {
     title: "Codepen",
     icon: "Codepen",
-    href: "https://codepen.io/imattrose",
+    href: "https://codepen.io/mattrose",
   },
 ];
 
