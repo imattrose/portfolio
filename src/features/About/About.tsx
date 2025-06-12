@@ -35,8 +35,8 @@ export function About() {
             chess
           </a>{" "}
           and exploring the art of{" "}
-          <Link href={PageUrls.PHOTOS} legacyBehavior>
-            <a className={styles.link}>photography</a>
+          <Link href={PageUrls.PHOTOS} className={styles.link}>
+            photography
           </Link>
           .
           <br />
