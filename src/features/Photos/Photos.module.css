@@ -12,4 +12,12 @@
       @apply flex w-full flex-col items-start gap-2 lg:gap-4;
     }
   }
+
+  & .pagination {
+    @apply pt-6 text-center text-sm text-gray-400;
+
+    & .loadMore {
+      @apply text-primary-500 hover:underline focus-visible:underline;
+    }
+  }
 }

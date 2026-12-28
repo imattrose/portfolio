@@ -6,7 +6,8 @@ import { Img } from "@/components/Img";
 import { Section, Title } from "@/components/Section";
 
 export function Photos() {
-  const { photos } = usePhotos();
+  const { columns, loadMoreRef, onLoadMore, isLoading, hasError, hasMore } =
+    usePhotos();
 
   return (
     <Section id="photos" className={styles.photos}>
@@ -14,7 +15,7 @@ export function Photos() {
         <Title className={styles.title}>Photos</Title>
 
         <div className={styles.columns}>
-          {photos?.map((column, index) => (
+          {columns.map((column, index) => (
             <div key={`column-${index}`} className={styles.column}>
               {column.map(photo => (
                 <Img key={photo.id} photo={photo} />
@@ -22,6 +23,23 @@ export function Photos() {
             </div>
           ))}
         </div>
+
+        {hasMore && (
+          <div className={styles.pagination} aria-live="polite">
+            {isLoading && <span>Loading photos…</span>}
+            {hasError && <span>Couldn’t load photos. </span>}
+            {!isLoading && (
+              <button
+                ref={loadMoreRef}
+                type="button"
+                className={styles.loadMore}
+                onClick={onLoadMore}
+              >
+                {hasError ? "Try again" : "Load more photos"}
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </Section>
   );
