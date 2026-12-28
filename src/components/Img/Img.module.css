@@ -1,31 +1,13 @@
 .wrapper {
-  @apply mt-0 cursor-pointer;
+  @apply block w-full cursor-zoom-in overflow-hidden rounded-md lg:rounded-lg;
 
   & img {
-    @apply rounded-md object-contain lg:rounded-lg;
-    @apply grayscale filter hover:grayscale-0;
+    @apply w-full object-contain grayscale;
+    @apply transition-[filter,transform] duration-300 motion-reduce:transition-none;
   }
 
-  &.isExpanded {
-    @apply cursor-default;
-    @apply fixed inset-0 z-50 flex items-center justify-center backdrop-blur;
-
-    & .overlay {
-      @apply fixed inset-0 bg-black opacity-70;
-    }
-
-    & .image {
-      @apply z-50 flex;
-
-      & .close {
-        @apply absolute right-5 top-5 h-8 w-8 text-gray-400 hover:text-white;
-        @apply z-50 transition-all duration-500;
-      }
-    }
-
-    & img {
-      @apply grayscale-0 filter;
-      @apply h-screen w-fit p-8;
-    }
+  &:hover img,
+  &:focus-visible img {
+    @apply grayscale-0 motion-safe:scale-[1.03];
   }
 }

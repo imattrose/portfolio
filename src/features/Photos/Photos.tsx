@@ -3,11 +3,20 @@
 import styles from "./Photos.module.css";
 import { usePhotos } from "./usePhotos";
 import { Img } from "@/components/Img";
+import { PhotoViewer } from "@/components/PhotoViewer";
 import { Section, Title } from "@/components/Section";
 
 export function Photos() {
-  const { columns, loadMoreRef, onLoadMore, isLoading, hasError, hasMore } =
-    usePhotos();
+  const {
+    columns,
+    viewer,
+    onOpen,
+    loadMoreRef,
+    onLoadMore,
+    isLoading,
+    hasError,
+    hasMore,
+  } = usePhotos();
 
   return (
     <Section id="photos" className={styles.photos}>
@@ -18,7 +27,12 @@ export function Photos() {
           {columns.map((column, index) => (
             <div key={`column-${index}`} className={styles.column}>
               {column.map(photo => (
-                <Img key={photo.id} photo={photo} />
+                <Img
+                  key={photo.id}
+                  photo={photo}
+                  isExpanded={viewer?.selectedPhoto.id === photo.id}
+                  onClick={onOpen}
+                />
               ))}
             </div>
           ))}
@@ -41,6 +55,8 @@ export function Photos() {
           </div>
         )}
       </div>
+
+      {viewer && <PhotoViewer {...viewer} />}
     </Section>
   );
 }

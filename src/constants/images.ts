@@ -1,5 +1,10 @@
 import type { Image } from "@/@types/image";
 
+export const PHOTO_SIZES = {
+  thumbnail: "(max-width: 768px) 33vw, 200px",
+  expanded: "76vw",
+};
+
 export const AVATAR: Image = {
   src: "avatars/matt",
   width: 640,

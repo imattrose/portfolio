@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useRef } from "react";
+import type { ImgProps } from "./Img.types";
 
-export function useImg() {
-  const [isExpanded, setIsExpanded] = useState(false);
+export function useImg(props: ImgProps) {
+  const { photo, onClick } = props;
+  const imageRef = useRef<HTMLImageElement>(null);
 
-  const onToggle = () => {
-    setIsExpanded(prevState => !prevState);
+  const onOpen = () => {
+    const image = imageRef.current;
+    if (image) onClick({ id: photo.id, image });
   };
 
-  return { onToggle, isExpanded };
+  return { imageRef, onOpen };
 }

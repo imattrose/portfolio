@@ -1,38 +1,35 @@
 "use client";
 
 import Image from "next/image";
-import classNames from "classnames";
 import styles from "./Img.module.css";
 import type { ImgProps } from "./Img.types";
 import { useImg } from "./useImg";
-import { Icon } from "@/components/Icon";
+import { PHOTO_SIZES } from "@/constants/images";
 
-export function Img({
-  photo: { src, preview, width, height, blurHash },
-}: ImgProps) {
-  const { isExpanded, onToggle } = useImg();
+export function Img(props: ImgProps) {
+  const { photo, isExpanded } = props;
+  const { alt, preview, width, height, color } = photo;
+  const { imageRef, onOpen } = useImg(props);
 
   return (
-    <div
-      className={classNames(styles.wrapper, isExpanded && styles.isExpanded)}
+    <button
+      type="button"
+      className={styles.wrapper}
+      aria-haspopup="dialog"
+      aria-expanded={isExpanded}
+      style={{ aspectRatio: width / height }}
+      onClick={onOpen}
     >
-      {isExpanded && <div className={styles.overlay} onClick={onToggle} />}
-      <div className={classNames(styles.image)}>
-        {isExpanded && (
-          <button className={styles.close} onClick={onToggle}>
-            <Icon name="Close" />
-          </button>
-        )}
-        <Image
-          src={false ? src : preview}
-          width={width}
-          height={height}
-          blurDataURL={blurHash}
-          onClick={!isExpanded ? onToggle : undefined}
-          alt="image"
-          placeholder="blur"
-        />
-      </div>
-    </div>
+      <Image
+        ref={imageRef}
+        src={preview}
+        width={width}
+        height={height}
+        sizes={PHOTO_SIZES.thumbnail}
+        draggable={false}
+        style={{ backgroundColor: color || undefined }}
+        alt={alt}
+      />
+    </button>
   );
 }

@@ -1,0 +1,173 @@
+.viewer {
+  --height: calc(100dvh - clamp(6rem, 16dvh, 10rem));
+  --half: min(38vw, calc(var(--height) * var(--aspect) / 2));
+  --gap: clamp(0.5rem, 1.8vw, 2rem);
+  --ease: cubic-bezier(0.25, 0.1, 0.2, 1);
+  --preview-shift: clamp(24px, 5vw, 88px);
+
+  @apply fixed inset-0 z-[60] select-none overflow-hidden text-white;
+  background-color: rgb(3 5 9);
+  transition: opacity 240ms ease;
+
+  &.enter {
+    transition: background-color 380ms ease;
+
+    & .slide[data-offset="0"] {
+      @apply z-10;
+    }
+
+    & .slide:not([data-offset="0"]) {
+      transition:
+        translate 310ms var(--ease) 60ms,
+        opacity 280ms ease 70ms,
+        transform 360ms var(--ease);
+    }
+
+    & .counter,
+    & .close {
+      transition: opacity 200ms ease 125ms;
+    }
+  }
+
+  &.opening {
+    background-color: transparent;
+
+    & [data-offset="-1"] {
+      translate: calc(-1 * var(--preview-shift)) 0;
+    }
+
+    & [data-offset="1"] {
+      translate: var(--preview-shift) 0;
+    }
+
+    & .slide:not([data-offset="0"]),
+    & .counter,
+    & .close {
+      @apply opacity-0;
+    }
+  }
+
+  &[data-leave][data-closed] {
+    @apply opacity-0;
+
+    & .track {
+      transform: scale(0.94);
+    }
+  }
+
+  & .close {
+    @apply absolute right-3 top-2 z-10 rounded-full p-2 text-gray-300 sm:right-6 sm:top-4;
+    @apply transition-all duration-300 hover:bg-white/10 hover:text-white;
+    @apply focus-visible:bg-white/10 focus-visible:text-white;
+
+    & svg {
+      @apply h-7 w-7;
+    }
+  }
+
+  & .track {
+    @apply absolute inset-0 touch-pinch-zoom;
+    transition: transform 240ms var(--ease);
+  }
+
+  & .slide {
+    @apply absolute left-1/2 top-1/2;
+    width: min(76vw, calc(var(--height) * var(--ratio)));
+    aspect-ratio: var(--ratio);
+    transform: translate(calc(-50% + var(--drag)), -50%);
+    transition:
+      transform 360ms var(--ease),
+      opacity 320ms ease;
+  }
+
+  & .slide img {
+    @apply pointer-events-none w-full rounded-xl lg:rounded-2xl;
+    transition:
+      filter 340ms ease,
+      opacity 180ms ease;
+  }
+
+  & .photo:not([data-loaded]) {
+    @apply opacity-0;
+  }
+
+  & .slide:not([data-offset="0"]) img {
+    filter: grayscale(1) brightness(0.2);
+  }
+
+  & [data-offset="-1"] {
+    transform: translate(
+        calc(-93% - var(--half) - var(--gap) + var(--drag)),
+        -50%
+      )
+      scale(0.86);
+  }
+
+  & [data-offset="1"] {
+    transform: translate(
+        calc(-7% + var(--half) + var(--gap) + var(--drag)),
+        -50%
+      )
+      scale(0.86);
+  }
+
+  & [data-offset="-2"],
+  & [data-offset="2"] {
+    @apply pointer-events-none opacity-0;
+    transform: translate(calc(50vw + var(--drag)), -50%) scale(0.8);
+  }
+
+  & [data-offset="-2"] {
+    transform: translate(calc(-100% - 50vw + var(--drag)), -50%) scale(0.8);
+  }
+
+  & .preview {
+    @apply absolute inset-0 h-full w-full cursor-pointer;
+  }
+
+  @media (hover: hover) {
+    & .slide:has(.preview:hover) img {
+      filter: grayscale(1) brightness(0.28);
+    }
+  }
+
+  & [data-dragging="true"] .slide {
+    transition: none;
+  }
+
+  & .slide:has(.preview:focus-visible) img {
+    filter: grayscale(1) brightness(0.38);
+  }
+
+  & .counter {
+    @apply absolute inset-x-0 bottom-0 flex items-center justify-center font-mono text-sm text-gray-300;
+    height: calc((100dvh - var(--height)) / 2);
+
+    & button {
+      @apply hover:text-white focus-visible:underline;
+    }
+
+    & > span {
+      animation: appear 280ms var(--ease);
+    }
+
+    & .separator {
+      @apply mx-1 text-gray-500;
+    }
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viewer,
+  .viewer * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

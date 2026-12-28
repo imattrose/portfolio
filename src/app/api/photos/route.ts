@@ -34,15 +34,19 @@ export const GET = async (request: NextRequest) => {
   const { results, total } = photos.response;
 
   return NextResponse.json({
+    total,
     hasMore: results.length > 0 && page * PHOTOS_PER_PAGE < total,
-    photos: results.map(({ id, width, height, blur_hash, color, urls }) => ({
-      id,
-      width,
-      height,
-      blurHash: blur_hash!,
-      color,
-      preview: urls.regular,
-      src: urls.full,
-    })),
+    photos: results.map(
+      ({ id, alt_description, width, height, blur_hash, color, urls }) => ({
+        id,
+        alt: alt_description || "Photo by Matthew Rose",
+        width,
+        height,
+        blurHash: blur_hash!,
+        color,
+        preview: urls.regular,
+        src: urls.full,
+      }),
+    ),
   });
 };
